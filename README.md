@@ -97,6 +97,26 @@ El parser de JCL viene de [mainframe-data-mcp](https://github.com/facundogirardi
 
 Es análisis estático con heurísticas: no ve llamadas con el nombre en una variable (las cuenta y avisa), programas que arranca un scheduler sin JCL, ni transacciones definidas solo en CICS. Úsalo para priorizar y conversar el plan, no como verdad absoluta: los puntajes se validan con logs de ejecución reales.
 
+## Flujo de trabajo con Git
+
+- `main` es la rama estable: siempre compila y pasa los tests.
+- Cada cambio se hace en una rama corta que sale de `main`, con un prefijo según el tipo: `feat/`, `fix/`, `docs/` o `chore/`.
+- Los commits son chicos y describen qué cambia y por qué (por ejemplo, `fix: redondeo de importes negativos`).
+- Se abre un Pull Request contra `main`. GitHub Actions corre `gofmt`, `go vet`, los tests del backend con `-race`, el build del frontend, el build de la imagen y una prueba de humo contra `/api/sample` y `/api/analyze`. Se mergea solo con el CI en verde.
+
+```bash
+git switch main && git pull
+git switch -c feat/mi-cambio
+# cambios + tests; antes de subir, lo mismo que corre el CI:
+cd backend && gofmt -l . && go vet ./... && go test -race ./... && cd ..
+cd frontend && npm ci && npm run build && cd ..
+git add -A && git commit -m "feat: descripción del cambio"
+git push -u origin feat/mi-cambio
+gh pr create --fill
+```
+
+Cuando el CI de `main` termina en verde, el workflow `deploy` construye la imagen y la publica en **Cloud Run** (servicio `modernization-radar`) sin pasos manuales. También se puede lanzar a mano desde *Actions → deploy → Run workflow*. Para volver atrás, se revierte el commit (`git revert`) y el pipeline despliega la versión anterior.
+
 ## Licencia
 
 MIT
