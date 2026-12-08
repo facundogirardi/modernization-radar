@@ -1,0 +1,7 @@
+* PRPDACUO - Parametros de PRSNCUOT
+DEFINE DATA PARAMETER
+1 #P-SALDO      (P13.2)
+1 #P-TASA       (P3.4)
+1 #P-CUOTAS     (N3)
+1 #P-CUOTA      (P13.2)
+END-DEFINE

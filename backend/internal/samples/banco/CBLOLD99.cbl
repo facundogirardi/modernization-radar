@@ -1,0 +1,26 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. CBLOLD99.
+      * DEPURACION DE MOVIMIENTOS HISTORICOS (REEMPLAZADO EN 2015)
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT ARCH-HIS ASSIGN TO HISTOR.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  ARCH-HIS.
+       01  REG-HIS             PIC X(80).
+       WORKING-STORAGE SECTION.
+       01  WS-FIN              PIC X VALUE 'N'.
+       01  WS-CANT             PIC 9(9) VALUE 0.
+       PROCEDURE DIVISION.
+           OPEN INPUT ARCH-HIS
+           PERFORM UNTIL WS-FIN = 'S'
+              READ ARCH-HIS AT END MOVE 'S' TO WS-FIN
+              END-READ
+              IF WS-FIN = 'N'
+                 ADD 1 TO WS-CANT
+              END-IF
+           END-PERFORM
+           DISPLAY 'REGISTROS ' WS-CANT
+           CLOSE ARCH-HIS
+           STOP RUN.

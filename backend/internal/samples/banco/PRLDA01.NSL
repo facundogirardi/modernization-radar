@@ -1,0 +1,9 @@
+* PRLDA01 - Area local comun del sistema de prestamos
+DEFINE DATA LOCAL
+1 #PR-COMUN
+  2 #PR-FECHA-PROCESO  (D)
+  2 #PR-USUARIO        (A8)
+  2 #PR-MONEDA         (A3) INIT <'ARS'>
+  2 #PR-ERROR          (N4)
+  2 #PR-MENSAJE        (A60)
+END-DEFINE

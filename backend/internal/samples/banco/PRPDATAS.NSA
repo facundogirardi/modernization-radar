@@ -1,0 +1,6 @@
+* PRPDATAS - Parametros de PRSNTASA
+DEFINE DATA PARAMETER
+1 #P-TASA-COD   (A3)
+1 #P-TASA       (P3.4)
+1 #P-ERROR      (N4)
+END-DEFINE

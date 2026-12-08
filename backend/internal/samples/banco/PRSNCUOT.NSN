@@ -1,0 +1,18 @@
+* PRSNCUOT - Calcula la cuota de un prestamo (sistema frances)
+DEFINE DATA
+PARAMETER USING PRPDACUO
+LOCAL
+1 #I        (P3.8)
+1 #FACTOR   (P7.8)
+END-DEFINE
+IF #P-CUOTAS = 0
+  #P-CUOTAS := 12
+END-IF
+#I := #P-TASA / 1200
+IF #I = 0
+  #P-CUOTA := #P-SALDO / #P-CUOTAS
+ELSE
+  COMPUTE ROUNDED #FACTOR = (1 + #I) ** #P-CUOTAS
+  COMPUTE ROUNDED #P-CUOTA = #P-SALDO * #I * #FACTOR / (#FACTOR - 1)
+END-IF
+END

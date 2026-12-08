@@ -1,0 +1,4 @@
+* PRCOPCAL - Inicializacion comun de los procesos de calculo
+MOVE *DATX TO #PR-FECHA-PROCESO
+MOVE *INIT-USER TO #PR-USUARIO
+RESET #PR-ERROR #PR-MENSAJE

@@ -1,0 +1,7 @@
+* PRLDAOLD - Area local del viejo sistema de cobranzas (sin uso)
+DEFINE DATA LOCAL
+1 #CB-REGISTRO
+  2 #CB-CUENTA   (N10)
+  2 #CB-IMPORTE  (P11.2)
+  2 #CB-FECHA    (A8)
+END-DEFINE
